@@ -169,10 +169,10 @@ class _DashboardScreenState extends State<DashboardScreen>
                     const SizedBox(height: 10),
 
                     // USER REQUIREMENT: "yeah sare device jo wo sab uppapr dekh mujye aur to elikc karo live feed chalo ho jaye dro down jaise trackify wale mein hai"
-                    // 1. DASHCAM DROPDOWN SELECTOR (Trackify Style)
+                    // 1. DASHCAM DROPDOWN SELECTOR (Trackify Style, Fully Responsive)
                     Container(
-                      height: 52,
-                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      constraints: const BoxConstraints(minHeight: 52),
+                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(14),
@@ -322,28 +322,37 @@ class _DashboardScreenState extends State<DashboardScreen>
                     ),
                     const SizedBox(height: 12),
 
-                    // LIVE GOOGLE MAP (Embedded Native Google Map)
-                    GoogleTruckMapView(
-                      lat: lat,
-                      lng: lng,
-                      heading: heading,
-                      speedKmh: speed,
-                      plate: plate,
-                      status: isOnline ? 'ONLINE' : 'OFFLINE',
-                      driver: activeDev?.driver ?? 'Driver',
-                      terminalId: terminalId,
-                      height: 190,
-                      onWatchLive: () {
-                        if (activeDev != null) {
-                          dp.selectServerDevice(activeDev.terminalId, activeDev.plate, isOnline: activeDev.isOnline);
-                        }
-                        context.go('/camera');
-                      },
-                      onPlayback: () {
-                        if (activeDev != null) {
-                          dp.selectServerDevice(activeDev.terminalId, activeDev.plate, isOnline: activeDev.isOnline);
-                        }
-                        context.go('/playback');
+                    // LIVE GOOGLE MAP (Embedded Native Google Map, Responsive Height)
+                    Builder(
+                      builder: (context) {
+                        final screenH = MediaQuery.sizeOf(context).height;
+                        final isLandscape = MediaQuery.orientationOf(context) == Orientation.landscape;
+                        final mapH = isLandscape
+                            ? (screenH * 0.42).clamp(160.0, 260.0)
+                            : (screenH * 0.24).clamp(175.0, 250.0);
+                        return GoogleTruckMapView(
+                          lat: lat,
+                          lng: lng,
+                          heading: heading,
+                          speedKmh: speed,
+                          plate: plate,
+                          status: isOnline ? 'ONLINE' : 'OFFLINE',
+                          driver: activeDev?.driver ?? 'Driver',
+                          terminalId: terminalId,
+                          height: mapH,
+                          onWatchLive: () {
+                            if (activeDev != null) {
+                              dp.selectServerDevice(activeDev.terminalId, activeDev.plate, isOnline: activeDev.isOnline);
+                            }
+                            context.go('/camera');
+                          },
+                          onPlayback: () {
+                            if (activeDev != null) {
+                              dp.selectServerDevice(activeDev.terminalId, activeDev.plate, isOnline: activeDev.isOnline);
+                            }
+                            context.go('/playback');
+                          },
+                        );
                       },
                     ),
                     const SizedBox(height: 16),
@@ -647,27 +656,31 @@ class _DashboardScreenState extends State<DashboardScreen>
               child: Icon(icon, color: iconColor, size: 20),
             ),
             const SizedBox(height: 6),
-            Text(
-              label,
-              textAlign: TextAlign.center,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                fontSize: 11,
-                fontWeight: FontWeight.w800,
-                color: Color(0xFF0F172A),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                label,
+                textAlign: TextAlign.center,
+                maxLines: 1,
+                style: const TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w800,
+                  color: Color(0xFF0F172A),
+                ),
               ),
             ),
             const SizedBox(height: 1),
-            Text(
-              sub,
-              textAlign: TextAlign.center,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: 9,
-                fontWeight: FontWeight.bold,
-                color: iconColor,
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                sub,
+                textAlign: TextAlign.center,
+                maxLines: 1,
+                style: TextStyle(
+                  fontSize: 9,
+                  fontWeight: FontWeight.bold,
+                  color: iconColor,
+                ),
               ),
             ),
           ],
