@@ -859,38 +859,6 @@
               </div>
             </div>
 
-            <!-- Visual Recording Timeline Scrubber -->
-            <div class="vc-timeline-card">
-              <div class="timeline-header-bar">
-                <div style="display:flex;align-items:center;gap:12px;">
-                  <span style="font-size:12px;font-weight:700;color:var(--text-primary);">Footage Timeline</span>
-                  <div class="timeline-legend">
-                    <span class="legend-item"><span class="legend-dot green"></span> Recorded Intervals</span>
-                    <span class="legend-item"><span class="legend-dot red"></span> Safety Incidents</span>
-                    <span class="legend-item"><span class="legend-dot blue"></span> Selected Scrubber Position</span>
-                  </div>
-                </div>
-                <div class="timeline-timestamp-chip" id="vcScrubTimestampChip">
-                  Selected Time: <strong id="vcScrubTimestampText">12:00:00 IST</strong>
-                </div>
-              </div>
-
-              <!-- Interactive Timeline Canvas / Rail -->
-              <div class="timeline-rail-wrapper" id="vcTimelineWrapper">
-                <div class="timeline-hours-axis">
-                  <span>00:00</span><span>02:00</span><span>04:00</span><span>06:00</span>
-                  <span>08:00</span><span>10:00</span><span>12:00</span><span>14:00</span>
-                  <span>16:00</span><span>18:00</span><span>20:00</span><span>22:00</span><span>24:00</span>
-                </div>
-                <div class="timeline-track" id="vcTimelineTrack">
-                  <!-- Injected intervals & markers via JS -->
-                  <div class="timeline-scrubber-needle" id="vcTimelineNeedle" style="left:50%;">
-                    <div class="needle-flag" id="vcNeedleFlag">12:00</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
             <!-- Lower Split: Video Player + Retrieval Engine & Metadata -->
             <div class="vc-lower-split">
 
@@ -1032,6 +1000,39 @@
                     <!-- Populated via JS -->
                   </tbody>
                 </table>
+              </div>
+            </div>
+
+
+            <!-- Visual Recording Timeline Scrubber -->
+            <div class="vc-timeline-card">
+              <div class="timeline-header-bar">
+                <div style="display:flex;align-items:center;gap:12px;">
+                  <span style="font-size:12px;font-weight:700;color:var(--text-primary);">Footage Timeline</span>
+                  <div class="timeline-legend">
+                    <span class="legend-item"><span class="legend-dot green"></span> Recorded Intervals</span>
+                    <span class="legend-item"><span class="legend-dot red"></span> Safety Incidents</span>
+                    <span class="legend-item"><span class="legend-dot blue"></span> Selected Scrubber Position</span>
+                  </div>
+                </div>
+                <div class="timeline-timestamp-chip" id="vcScrubTimestampChip">
+                  Selected Time: <strong id="vcScrubTimestampText">12:00:00 IST</strong>
+                </div>
+              </div>
+
+              <!-- Interactive Timeline Canvas / Rail -->
+              <div class="timeline-rail-wrapper" id="vcTimelineWrapper">
+                <div class="timeline-hours-axis">
+                  <span>00:00</span><span>02:00</span><span>04:00</span><span>06:00</span>
+                  <span>08:00</span><span>10:00</span><span>12:00</span><span>14:00</span>
+                  <span>16:00</span><span>18:00</span><span>20:00</span><span>22:00</span><span>24:00</span>
+                </div>
+                <div class="timeline-track" id="vcTimelineTrack">
+                  <!-- Injected intervals & markers via JS -->
+                  <div class="timeline-scrubber-needle" id="vcTimelineNeedle" style="left:50%;">
+                    <div class="needle-flag" id="vcNeedleFlag">12:00</div>
+                  </div>
+                </div>
               </div>
             </div>
 
