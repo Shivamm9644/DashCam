@@ -2063,6 +2063,20 @@
       });
     }
 
+    // Camera Quality Selectors (CH1 Road & CH2 Cabin)
+    ['selectCh1Quality', 'selectCh2Quality'].forEach((id, idx) => {
+      const sel = document.getElementById(id);
+      if (!sel) return;
+      sel.addEventListener('change', () => {
+        const [streamType, label] = sel.value.split('|');
+        const ch = idx + 1;
+        showToast(`CH${ch} Stream Quality set to ${label} (streamType=${streamType})`, 'info');
+        if (state.isStreaming) {
+          stopLiveStreaming().then(() => startLiveStreaming());
+        }
+      });
+    });
+
     // Cockpit Events
     bindCockpitEvents();
   }

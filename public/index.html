@@ -725,7 +725,12 @@
                     <div class="camera-screen-box" id="screenRoadWrap">
                       <div class="screen-label-badge">
                         <span style="color:#10b981;">●</span>
-                        <span>CH1: ROAD FACING (4K UHD / 1080P FHD)</span>
+                        <span>CH1: ROAD FACING</span>
+                        <select id="selectCh1Quality" class="cam-quality-select" title="Select Road Camera Stream Quality">
+                          <option value="0|4K" selected>4K UHD (Main)</option>
+                          <option value="0|HD">1080P HD (Main)</option>
+                          <option value="1|SD">Low Data (Sub)</option>
+                        </select>
                       </div>
                       <div class="camera-standby-screen">
                         <div class="standby-radar-ring"></div>
@@ -746,7 +751,12 @@
                     <div class="camera-screen-box" id="screenCabinWrap">
                       <div class="screen-label-badge">
                         <span style="color:#10b981;">●</span>
-                        <span>CH2: DRIVER CABIN DMS (4K UHD / 1080P FHD)</span>
+                        <span>CH2: DRIVER CABIN DMS</span>
+                        <select id="selectCh2Quality" class="cam-quality-select" title="Select Cabin Camera Stream Quality">
+                          <option value="0|4K" selected>4K UHD (Main)</option>
+                          <option value="0|HD">1080P HD (Main)</option>
+                          <option value="1|SD">Low Data (Sub)</option>
+                        </select>
                       </div>
                       <div class="camera-standby-screen">
                         <div class="standby-radar-ring"></div>

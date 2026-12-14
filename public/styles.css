@@ -5887,6 +5887,21 @@ button, input, select, textarea {
   box-shadow: 0 3px 8px rgba(37, 99, 235, 0.35);
 }
 
+.cam-quality-select {
+  background: rgba(15, 23, 42, 0.85);
+  color: #f8fafc;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  outline: none;
+}
+.cam-quality-select:hover {
+  border-color: #38bdf8;
+}
+
 
 
 
